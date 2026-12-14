@@ -1,0 +1,13 @@
+# Network Security - Lab 1 - Tor onion service v3
+# Avvio:  tor -f /Users/davide/netsec-tor/torrc
+#
+# L'onion (porta 80) viene inoltrato al backend locale 127.0.0.1:8090
+# (lo stesso server_tor.py in ascolto su 0.0.0.0:8090, cosi' l'onion e la
+#  porta 8090 sull'indirizzo VPN condividono lo stesso stato).
+
+HiddenServiceDir /Users/davide/netsec-tor/hs
+HiddenServiceVersion 3
+HiddenServicePort 80 127.0.0.1:8090
+
+# La client authorization v3 si attiva mettendo la chiave pubblica del corso
+# (netsec.auth) nella cartella:  /Users/davide/netsec-tor/hs/authorized_clients/
